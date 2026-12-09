@@ -1,0 +1,208 @@
+/* assets/css/petugas.css */
+body.pt-body,
+body.pj-body {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+main.pj-main,
+main.pt-lebar,
+.pt-lebar {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+.pt-lebar {
+    max-width: 1200px !important;
+    margin: 0 auto;
+    padding: 20px 24px 50px;
+}
+
+/* Menu */
+.pt-menu a {
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pt-menu a:hover {
+    background: rgba(255, 255, 255, .18);
+}
+
+.pt-menu a.aktif {
+    background: #fff;
+    color: #ea580c;
+}
+
+.pt-menu a.keluar {
+    background: rgba(255, 255, 255, .2);
+}
+
+/* Stat cards lama (.pt-stat) supaya tetap rapi */
+.pt-stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.pt-stat a {
+    display: block;
+    padding: 18px;
+    border-radius: 12px;
+    background: #fff !important;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    color: #0f172a !important;
+    border-left: 4px solid #f59e0b;
+}
+
+.pt-stat strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.pt-stat span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.pt-stat a.aman {
+    border-left-color: #10b981;
+}
+
+.pt-stat a.waspada {
+    border-left-color: #ef4444;
+}
+
+.pt-stat a.aman strong {
+    color: #059669;
+}
+
+.pt-stat a.waspada strong {
+    color: #dc2626;
+}
+
+/* Tabel & filter */
+.pt-tabel-wrap {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+.pt-tabel th {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.pt-tabel td,
+.pt-tabel th {
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+}
+
+/* Badge */
+.b-telat {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.b-pinjam {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.b-kembali {
+    background: #dcfce7;
+    color: #166534;
+}
+
+@media (max-width: 768px) {
+    .pt-lebar {
+        padding: 16px;
+    }
+}
+
+/* assets/css/petugas.css */
+.pt-lebar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    width: 100%;
+}
+
+.pt-menu {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pt-menu a {
+    padding: 8px 12px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.pt-menu a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.pt-menu a.aktif {
+    background: rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+}
+
+.pt-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.pt-nama {
+    color: #fff;
+    font-size: 14px;
+}
+
+.form-keluar {
+    margin: 0;
+}
+
+.btn-keluar {
+    background: #f97316;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-keluar:hover {
+    background: #ea580c;
+}
+
+@media (max-width: 700px) {
+    .pt-nama {
+        display: none;
+    }
+
+    .pt-menu {
+        font-size: 13px;
+        gap: 4px;
+    }
+
+    .pt-menu a {
+        padding: 6px 8px;
+    }
+}

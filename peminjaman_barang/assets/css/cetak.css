@@ -1,0 +1,464 @@
+/* assets/css/cetak.css - label barcode dan nota peminjaman */
+
+/* ---------- Label barcode ---------- */
+.lembar-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    zoom: 1.6;
+    align-items: flex-start;
+}
+
+.label-cetak {
+    position: relative;
+    background: #fff;
+    color: #000;
+    border: 1px dashed #9aa9b2;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.label-cetak .pilih {
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    z-index: 2;
+}
+
+.label-cetak .pilih input {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.label-cetak.tak-cetak {
+    opacity: .35;
+}
+
+.label-cetak .lc-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--warna, #0f7f7a);
+}
+
+.label-cetak .barcode {
+    display: block;
+    width: 100%;
+}
+
+.label-cetak .lc-kode {
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .04em;
+    line-height: 1.1;
+}
+
+.label-cetak .lc-nama {
+    text-align: center;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.label-cetak .lc-atas {
+    text-align: center;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .02em;
+}
+
+/* 50 x 25 mm: PC, monitor, laptop */
+.ukuran-besar .label-cetak,
+.label-cetak.ukuran-besar {
+    width: 50mm;
+    height: 25mm;
+    padding: 1.4mm 2mm 3.4mm;
+}
+
+.ukuran-besar .lc-atas {
+    font-size: 5pt;
+    margin-bottom: 1mm;
+}
+
+.ukuran-besar .barcode {
+    height: 9.5mm;
+}
+
+.ukuran-besar .lc-kode {
+    font-size: 9pt;
+    margin-top: .8mm;
+}
+
+.ukuran-besar .lc-nama {
+    font-size: 5.8pt;
+    margin-top: .4mm;
+}
+
+.ukuran-besar .lc-strip {
+    height: 2.2mm;
+}
+
+/* 30 x 15 mm: perangkat kecil */
+.ukuran-kecil .label-cetak,
+.label-cetak.ukuran-kecil {
+    width: 30mm;
+    height: 15mm;
+    padding: 1mm 1.4mm 2.4mm;
+}
+
+.ukuran-kecil .lc-atas,
+.ukuran-kecil .lc-nama {
+    display: none;
+}
+
+.ukuran-kecil .barcode {
+    height: 7mm;
+}
+
+.ukuran-kecil .lc-kode {
+    font-size: 6.5pt;
+    margin-top: .5mm;
+}
+
+.ukuran-kecil .lc-strip {
+    height: 1.6mm;
+}
+
+/* ---------- Nota ---------- */
+body.nota-body {
+    background: #dfe6ea;
+    margin: 0;
+    padding: 0 0 40px;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    color: #111;
+}
+
+.nota-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 20px;
+    background: #0c2b3b;
+    color: #fff;
+}
+
+.nota-toolbar .judul {
+    font-family: Bahnschrift, "Segoe UI Semibold", sans-serif;
+    font-size: 17px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.nota-toolbar .pilih-format {
+    display: inline-flex;
+    border: 1px solid #3a6177;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.nota-toolbar .pilih-format a {
+    color: #cfe0e8;
+    text-decoration: none;
+    padding: 7px 14px;
+    font-size: 14px;
+}
+
+.nota-toolbar .pilih-format a.aktif {
+    background: #f0b429;
+    color: #3b2a00;
+    font-weight: 700;
+}
+
+.nota {
+    background: #fff;
+    margin: 22px auto;
+    padding: 26px 28px 22px;
+    box-shadow: 0 6px 30px rgba(8, 30, 44, .18);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.nota.a5 {
+    width: 148mm;
+    max-width: calc(100% - 24px);
+    min-height: 190mm;
+}
+
+.nota.struk {
+    width: 80mm;
+    max-width: calc(100% - 24px);
+    padding: 12px 12px 14px;
+    font-size: 11.5px;
+}
+
+.nota-kop {
+    text-align: center;
+    border-bottom: 2px solid #0c2b3b;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.nota-kop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 4px;
+    background: linear-gradient(90deg, #2a62c9 0 25%, #2c8a4b 25% 50%, #e07b16 50% 75%, #7a4fc4 75%);
+}
+
+.nota-kop h1 {
+    font-size: 18px;
+    margin: 0;
+    font-family: Bahnschrift, "Segoe UI Semibold", sans-serif;
+}
+
+.nota-kop p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: #444;
+}
+
+.nota-judul {
+    text-align: center;
+    margin: 16px 0 10px;
+}
+
+.nota-judul h2 {
+    font-size: 16px;
+    margin: 0;
+    font-family: Bahnschrift, "Segoe UI Semibold", sans-serif;
+    letter-spacing: .02em;
+}
+
+.nota-judul .no {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: #333;
+}
+
+.nota-status {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 12px;
+    border: 2px solid;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.nota-status.pinjam {
+    color: #1b4aa6;
+    border-color: #1b4aa6;
+}
+
+.nota-status.kembali {
+    color: #1d6637;
+    border-color: #1d6637;
+}
+
+.nota dl.rincian {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 5px 10px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.nota dl.rincian dt {
+    color: #555;
+}
+
+.nota dl.rincian dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.nota table.item {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.nota table.item th,
+.nota table.item td {
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    padding: 6px 4px;
+    text-align: left;
+}
+
+.nota table.item th {
+    background: #f1f5f7;
+}
+
+.nota table.item .num {
+    text-align: right;
+}
+
+.nota .blok {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #777;
+}
+
+.nota .blok h3 {
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+
+.nota .total-denda {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 8px;
+    padding: 6px 0;
+    border-top: 2px solid #111;
+}
+
+.nota ol.ketentuan {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 11.5px;
+    color: #333;
+}
+
+.nota .ttd {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12.5px;
+}
+
+.nota .ttd .garis {
+    height: 52px;
+    border-bottom: 1px solid #111;
+    margin-bottom: 4px;
+}
+
+.nota .nota-barcode {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.nota .nota-barcode .barcode {
+    width: 60%;
+    height: 34px;
+}
+
+.nota .nota-barcode .teks {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: .08em;
+}
+
+.nota .cetak-info {
+    text-align: center;
+    font-size: 10.5px;
+    color: #666;
+    margin-top: 8px;
+}
+
+.nota.struk dl.rincian {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.nota.struk dl.rincian dt {
+    font-size: 10.5px;
+    margin-top: 4px;
+}
+
+.nota.struk .ttd {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 10.5px;
+}
+
+.nota.struk .ttd .garis {
+    height: 34px;
+}
+
+.nota.struk .nota-kop h1 {
+    font-size: 14px;
+}
+
+.nota.struk table.item {
+    font-size: 11.5px;
+}
+
+/* ---------- Aturan cetak (berlaku untuk semua halaman cetak) ---------- */
+@media print {
+
+    .no-print,
+    .sidebar,
+    .topbar,
+    .overlay,
+    .footer-admin,
+    .halaman-head,
+    .nota-toolbar,
+    .alert {
+        display: none !important;
+    }
+
+    html,
+    body,
+    body.nota-body {
+        background: #fff !important;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    main {
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    .kartu {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+    }
+
+    .lembar-label {
+        zoom: 1;
+        gap: 2mm;
+    }
+
+    .label-cetak {
+        border: .2mm dashed #aaa;
+    }
+
+    .label-cetak.tak-cetak {
+        display: none;
+    }
+
+    .nota {
+        box-shadow: none;
+        margin: 0 auto;
+        padding: 0;
+        width: auto !important;
+        max-width: none !important;
+        min-height: 0 !important;
+    }
+}
